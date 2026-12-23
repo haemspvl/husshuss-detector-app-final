@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HussHuss Detector • 4D Pocket Gadget #404</title>
+  <meta name="description" content="A cheerful 22nd-century 4D Pocket gadget web app created by Hemanth that separates real project hustlers from cute LARPers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative glossy Y2K silver-chrome background orbs & glints -->
+  <div class="sky-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <span class="sky-sparkle sp-1">✦</span>
+    <span class="sky-sparkle sp-2">✧</span>
+    <span class="sky-sparkle sp-3">⋆</span>
+    <span class="sky-sparkle sp-4">✦</span>
+  </div>
+
+  <!-- Sound-effect text pop overlay (e.g., "Poro-ron! ✨") -->
+  <div id="sfxPopLayer" class="sfx-pop-layer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Subtle toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- 1. Top Header Bar (4D Pocket Banner) -->
+    <header class="pocket-header" role="banner">
+      <div class="collar-stripe" aria-hidden="true"></div>
+      <div class="header-inner">
+        <div class="brand-cluster">
+          <!-- Stylized SVG 4D Pocket & Golden Bell Emblem -->
+          <div class="emblem-wrap" id="headerBellEmblem" title="Ring the Golden Bell!">
+            <svg class="dora-emblem" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4D Pocket and Chrome Bell emblem">
+              <defs>
+                <linearGradient id="chromeRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="45%" stop-color="#e8eef8" />
+                  <stop offset="100%" stop-color="#b8c4d8" />
+                </linearGradient>
+                <linearGradient id="chromeBell" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="40%" stop-color="#dbe4f2" />
+                  <stop offset="100%" stop-color="#9aa8c2" />
+                </linearGradient>
+              </defs>
+              <!-- Outer glossy chrome halo -->
+              <circle cx="48" cy="48" r="44" fill="url(#chromeRing)" stroke="#0d1326" stroke-width="2" />
+              <!-- 4D Pocket dome at bottom half -->
+              <path d="M18 52 C18 76, 78 76, 78 52 Z" fill="#ffffff" stroke="#0d1326" stroke-width="2" stroke-linejoin="round" />
+              <line x1="17" y1="52" x2="79" y2="52" stroke="#0d1326" stroke-width="2" stroke-linecap="round" />
+              <!-- Subtle pocket grid lines -->
+              <path d="M27 52 C29 66, 67 66, 69 52" fill="none" stroke="#9aa8c2" stroke-width="1.5" stroke-dasharray="3 3" />
+              <!-- Sleek navy collar band -->
+              <rect x="20" y="25" width="56" height="10" rx="5" fill="#0d1326" />
+              <!-- Chrome glints -->
+              <path d="M15 24 L17 19 L19 24 L24 26 L19 28 L17 33 L15 28 L10 26 Z" fill="#0d1326" />
+              <path d="M80 18 L81.5 14.5 L83 18 L86.5 19.5 L83 21 L81.5 24.5 L80 21 L76.5 19.5 Z" fill="#5a6785" />
+              <!-- Chrome Bell -->
+              <g class="bell-svg-group">
+                <circle cx="48" cy="39" r="18" fill="url(#chromeBell)" stroke="#0d1326" stroke-width="2" />
+                <!-- Gloss highlight -->
+                <path d="M38 30 A12 12 0 0 1 48 25" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                <!-- Double ridge line -->
+                <path d="M31 37 Q48 33 65 37" fill="none" stroke="#0d1326" stroke-width="1.8" />
+                <path d="M31 41 Q48 37 65 41" fill="none" stroke="#0d1326" stroke-width="1.8" />
+                <!-- Bell hole & slit -->
+                <circle cx="48" cy="48" r="3.4" fill="#0d1326" />
+                <line x1="48" y1="51" x2="48" y2="57" stroke="#0d1326" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="brand-text">
+            <div class="title-row">
+              <h1 class="app-title">HussHuss Detector</h1>
+              <span class="gadget-badge">4D POCKET // GADGET #404</span>
+            </div>
+            <p class="app-subtitle">Pulling truth out of the 4D Pocket—separating real hustlers from cute LARPers!</p>
+          </div>
+        </div>
+
+        <div class="status-cluster">
+          <div class="status-pill" aria-label="Sensor status: ready">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Bell Sensors Ready</span>
+          </div>
+          <span class="creator-tag">Created by <strong>Hemanth</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Responsive Layout -->
+    <main class="main-grid">
+      <div class="left-column">
+      <!-- 2. Left Column — 3-Mode Fake Excuse Detector (Interactive Scanner) -->
+      <section class="card scanner-card" aria-labelledby="scannerHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="section-icon" aria-hidden="true">🔍</span>
+            <div>
+              <h2 id="scannerHeading">3-Mode Fake Excuse Detector</h2>
+              <p class="card-sub">Inspect standup nerves, chat excuses, or git receipts.</p>
+            </div>
+          </div>
+          <span class="mini-chip chip-blue">Live Scan</span>
+        </div>
+
+        <!-- Teammate Selector Dropdown + Inline Edit -->
+        <div class="target-bar">
+          <label for="teammateSelect" class="field-label">🎯 Target Teammate</label>
+          <div class="target-controls" id="targetSelectRow">
+            <select id="teammateSelect" class="pastel-select" aria-label="Select teammate to scan"></select>
+            <button type="button" id="editNameBtn" class="btn-pill btn-soft" title="Edit teammate name">
+              ✏️ Rename
+            </button>
+          </div>
+
+          <!-- Inline Rename Panel (hidden until Rename clicked) -->
+          <div class="target-controls is-hidden" id="targetEditRow">
+            <input
+              type="text"
+              id="editNameInput"
+              class="pastel-input"
+              maxlength="32"
+              placeholder="Type custom teammate name..."
+              aria-label="Custom teammate name"
+            />
+            <button type="button" id="saveNameBtn" class="btn-pill btn-primary-sm">Save</button>
+            <button type="button" id="cancelNameBtn" class="btn-pill btn-soft">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Three Clickable Pastel Mode Tabs -->
+        <div class="mode-tabs" role="tablist" aria-label="Detection modes">
+          <button
+            type="button"
+            class="mode-tab is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-sweat"
+            id="tab-sweat"
+            data-mode="sweat"
+          >
+            <span class="tab-emoji">💦</span>
+            <span class="tab-label">Sweat &amp; Micro-Expression</span>
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-chat"
+            id="tab-chat"
+            data-mode="chat"
+          >
+            <span class="tab-emoji">💬</span>
+            <span class="tab-label">Group Chat Fallacy Decoder</span>
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-footprint"
+            id="tab-footprint"
+            data-mode="footprint"
+          >
+            <span class="tab-emoji">💻</span>
+            <span class="tab-label">Digital Footprint Audit</span>
+          </button>
+        </div>
+
+        <!-- Mode Panels -->
+        <div class="mode-panels">
+          <!-- Mode 1: Sweat & Micro-Expression Radar -->
+          <div id="panel-sweat" class="mode-panel is-active" role="tabpanel" aria-labelledby="tab-sweat">
+            <div class="panel-intro">
+              <span>💦</span> Standup Panic Radar — dial in the vibes observed on the call.
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="sweatSlider">Forehead Sweat Drops %</label>
+                <span class="value-badge badge-pink" id="sweatValue">45%</span>
+              </div>
+              <input type="range" id="sweatSlider" class="pastel-slider" min="0" max="100" value="45" />
+              <div class="slider-hints">
+                <span>Zen &amp; dry 😌</span>
+                <span>Niagara Falls 💦</span>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="eyeDartSlider">Nervous Eye-Darting (0–10)</label>
+                <span class="value-badge badge-gold" id="eyeDartValue">4 / 10</span>
+              </div>
+              <input type="range" id="eyeDartSlider" class="pastel-slider slider-gold" min="0" max="10" value="4" />
+              <div class="slider-hints">
+                <span>Laser focus 👀</span>
+                <span>Scanning escape routes</span>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="camOffSlider">Cam-Off Excuse Count</label>
+                <span class="value-badge badge-blue" id="camOffValue">2 excuses</span>
+              </div>
+              <input type="range" id="camOffSlider" class="pastel-slider slider-blue" min="0" max="10" value="2" />
+              <div class="slider-hints">
+                <span>HD face cam 🎥</span>
+                <span>"Bad wifi bro" x10</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 2: Group Chat Fallacy Decoder -->
+          <div id="panel-chat" class="mode-panel" role="tabpanel" aria-labelledby="tab-chat" hidden>
+            <div class="panel-intro">
+              <span>💬</span> Paste a suspicious WhatsApp / Discord / Slack update below.
+            </div>
+
+            <div class="chat-toolbar">
+              <label for="excuseInput" class="field-label-sm">Teammate's Message</label>
+              <button type="button" id="loadExcuseBtn" class="btn-pill btn-gold-soft">
+                🎲 Load Classic LARP Excuse
+              </button>
+            </div>
+            <textarea
+              id="excuseInput"
+              class="pastel-textarea"
+              rows="4"
+              placeholder="e.g., Bro I spent 4 hours researching architecture, just didn't push yet..."
+            ></textarea>
+            <div class="chat-meta">
+              <span id="excuseCycleHint" class="helper-text">Tip: Click the dice button to cycle through classic student excuses!</span>
+              <button type="button" id="clearExcuseBtn" class="link-btn">Clear</button>
+            </div>
+          </div>
+
+          <!-- Mode 3: Digital Footprint & LARP Audit -->
+          <div id="panel-footprint" class="mode-panel" role="tabpanel" aria-labelledby="tab-footprint" hidden>
+            <div class="panel-intro">
+              <span>💻</span> Catch "productivity theater" by checking real tabs, AI usage &amp; commits.
+            </div>
+
+            <div class="audit-grid">
+              <div class="audit-row">
+                <div class="audit-info">
+                  <span class="audit-title">📚 Deep Research Tabs Open</span>
+                  <span class="audit-desc">Docs, papers, StackOverflow (too many with 0 commits = tab hoarding!)</span>
+                </div>
+                <div class="stepper" data-audit="researchTabs">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Decrease deep research tabs">−</button>
+                  <span class="step-val" id="auditResearchTabs">8</span>
+                  <button type="button" class="step-btn" data-step="1" aria-label="Increase deep research tabs">+</button>
+                </div>
+              </div>
+
+              <div class="audit-row">
+                <div class="audit-info">
+                  <span class="audit-title">📋 AI Prompts (Blind Copy-Paste)</span>
+                  <span class="audit-desc">"Just fix my whole code pls" with zero understanding</span>
+                </div>
+                <div class="stepper stepper-pink" data-audit="aiCopyPaste">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Decrease copy-paste AI prompts">−</button>
+                  <span class="step-val" id="auditAiCopyPaste">5</span>
+                  <button type="button" class="step-btn" data-step="1" aria-label="Increase copy-paste AI prompts">+</button>
+                </div>
+              </div>
+
+              <div class="audit-row">
+                <div class="audit-info">
+                  <span class="audit-title">🧠 AI Prompts (Real Thinking)</span>
+                  <span class="audit-desc">Debugging logic, architecture tradeoffs, asking "why"</span>
+                </div>
+                <div class="stepper stepper-blue" data-audit="aiThinking">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Decrease real thinking AI prompts">−</button>
+                  <span class="step-val" id="auditAiThinking">2</span>
+                  <button type="button" class="step-btn" data-step="1" aria-label="Increase real thinking AI prompts">+</button>
+                </div>
+              </div>
+
+              <div class="audit-row">
+                <div class="audit-info">
+                  <span class="audit-title">🚀 Verified Git Commits Pushed</span>
+                  <span class="audit-desc">Actual working code pushed to the shared repo</span>
+                </div>
+                <div class="stepper stepper-mint" data-audit="gitCommits">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Decrease verified git commits">−</button>
+                  <span class="step-val" id="auditGitCommits">1</span>
+                  <button type="button" class="step-btn" data-step="1" aria-label="Increase verified git commits">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Button -->
+        <button type="button" id="runScanBtn" class="btn-scan">
+          <span class="btn-bell-icon" aria-hidden="true">🔔</span>
+          <span>Scan Excuse Now</span>
+        </button>
+
+        <!-- 1-Second Animated Scan Progress Bar with Sliding 4D Pocket -->
+        <div id="scanProgressWrap" class="scan-progress-wrap is-hidden" aria-live="polite">
+          <div class="scan-progress-label">✨ Poro-ron! Scanning excuses &amp; telemetry...</div>
+          <div class="scan-track">
+            <div id="scanFill" class="scan-fill"></div>
+            <div id="scanPocketRunner" class="scan-pocket-runner" aria-hidden="true">🛎️</div>
+          </div>
+        </div>
+
+        <!-- Scan Results Card -->
+        <div id="scanResultBox" class="scan-result-box is-hidden" aria-live="polite">
+          <div class="result-top">
+            <!-- Rounded LARP-O-Meter Gauge (SVG Semicircle) -->
+            <div class="gauge-wrap">
+              <svg class="huss-gauge" viewBox="0 0 220 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LARP-O-Meter percentage gauge">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0d1326" />
+                    <stop offset="52%" stop-color="#6b7280" />
+                    <stop offset="100%" stop-color="#ff2a85" />
+                  </linearGradient>
+                </defs>
+                <!-- Background track -->
+                <path d="M 24 112 A 86 86 0 0 1 196 112" fill="none" stroke="#e8eef8" stroke-width="20" stroke-linecap="round" />
+                <!-- Active arc -->
+                <path id="gaugeArc" d="M 24 112 A 86 86 0 0 1 196 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="20" stroke-linecap="round" stroke-dasharray="270.18" stroke-dashoffset="270.18" />
+                <!-- Tick markers -->
+                <text x="20" y="128" class="gauge-tick">0%</text>
+                <text x="100" y="16" class="gauge-tick">50%</text>
+                <text x="180" y="128" class="gauge-tick">100%</text>
+                <!-- Center percentage -->
+                <text id="gaugePercentText" x="110" y="96" text-anchor="middle" class="gauge-value">0%</text>
+                <text x="110" y="114" text-anchor="middle" class="gauge-caption">LARP LEVEL</text>
+              </svg>
+            </div>
+
+            <div class="verdict-summary">
+              <div class="scanned-who">Result for <strong id="resultTargetName">You (Inventor)</strong></div>
+              <div id="verdictBadge" class="verdict-badge verdict-good">🌟 Certified Dorayaki Hustler</div>
+              <p id="verdictNote" class="verdict-note">Gadget bell barely twitched—solid receipts detected!</p>
+            </div>
+          </div>
+
+          <div class="flags-block">
+            <h3 class="flags-heading" id="flagsHeading">🔎 Gadget Findings</h3>
+            <ul id="flagsList" class="flags-list"></ul>
+          </div>
+
+          <div class="reply-block">
+            <div class="reply-label-row">
+              <span class="reply-title">💌 Cute Diplomatic Reply</span>
+              <button type="button" id="copyReplyBtn" class="btn-pill btn-blue-soft">
+                📋 Copy Cute Diplomatic Reply
+              </button>
+            </div>
+            <p id="diplomaticReply" class="reply-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2b. 4D Pocket Excuse Receipts (Scan History) -->
+      <section class="card history-card" aria-labelledby="historyHeading">
+        <div class="card-header history-header">
+          <div class="card-title-group">
+            <span class="section-icon icon-pink" aria-hidden="true">🧾</span>
+            <div>
+              <div class="history-title-row">
+                <h2 id="historyHeading">📜 4D Pocket Excuse Receipts (Scan History)</h2>
+                <span id="historyCountBadge" class="history-count-badge" aria-label="Logged scans count">0</span>
+              </div>
+              <p class="card-sub">Auto-saved locally in your 4D Pocket across refreshes.</p>
+            </div>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn-pill btn-soft-danger btn-clear-history">
+            🗑️ Clear Receipts
+          </button>
+        </div>
+
+        <div id="historyEmptyState" class="history-empty">
+          No LARP detected yet! Run a scan to collect receipts 🔔
+        </div>
+
+        <div id="historyList" class="history-list" aria-live="polite"></div>
+      </section>
+      </div>
+
+      <!-- 3. Right Column — Live Team Hustle Leaderboard -->
+      <section class="card leaderboard-card" aria-labelledby="leaderboardHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="section-icon" aria-hidden="true">🏆</span>
+            <div>
+              <h2 id="leaderboardHeading">Who Hustles the Most</h2>
+              <p class="card-sub">Live Net Hustle Score (0–100) • adjust stats to watch ranks hop!</p>
+            </div>
+          </div>
+          <span class="mini-chip chip-gold">Auto-Ranked</span>
+        </div>
+
+        <!-- Action Buttons above/below list -->
+        <div class="leaderboard-actions">
+          <button type="button" id="logScanBtn" class="btn-pill btn-primary-action">
+            📥 Log Scan to Leaderboard
+          </button>
+          <button type="button" id="resetTeamBtn" class="btn-pill btn-soft-danger">
+            🔄 Reset Team Data
+          </button>
+        </div>
+
+        <!-- Formula legend strip -->
+        <div class="formula-strip" title="Net Hustle Score formula">
+          <span class="f-pos">+📚 Tabs</span>
+          <span class="f-pos">+🤖 AI Analysis</span>
+          <span class="f-best">+🚀 Commits</span>
+          <span class="f-neg">−📋 Copy-Paste AI</span>
+          <span class="f-neg">−🤥 LARP</span>
+        </div>
+
+        <!-- Dynamic Leaderboard Cards -->
+        <div id="leaderboardList" class="leaderboard-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>
+        🔔 <strong>HussHuss Detector</strong> • Created by <strong>Hemanth</strong> •
+        Built with Y2K cyber-pop chrome &amp; zero external dependencies for college EL &amp; hackathons ✦
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
